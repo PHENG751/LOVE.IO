@@ -1,0 +1,13 @@
+.heart-art { animation: heartbeat 2.5s ease-in-out infinite; }
+.motif, .letter-float { animation: float-heart 5s ease-in-out infinite alternate; }
+.motif-two, .motif-four { animation-delay: -2s; }
+.ambient i { animation: float-heart var(--duration) ease-in-out infinite alternate; animation-delay: var(--delay); }
+#typed-letter.is-typing::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-inline-start: 2px; background: var(--accent); vertical-align: -.15em; animation: blink .8s step-end infinite; }
+.letter-dialog[open]::backdrop { animation: veil-in .32s ease-out both; }
+@keyframes heartbeat { 0%, 30%, 56%, 100% { scale: 1; } 13% { scale: 1.085; } 43% { scale: 1.045; } }
+@keyframes float-heart { from { translate: 0 -5px; } to { translate: 8px 10px; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes veil-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; animation-iteration-count: 1 !important; }
+}

@@ -1,0 +1,23 @@
+@media (max-width: 680px) {
+  .stage { min-height: max(555px, 75svh); }
+  .stage[data-scene="opening"] { min-height: max(445px, 71svh); }
+  .together { left: 50%; top: 53.5%; translate: -50% 0; width: min(410px, calc(100% - 48px)); }
+  .together h2 { margin: 7px 0 12px; }
+  .letter-button { margin-top: 14px; }
+  .letter-button .heart-art { width: 74px; height: 68px; }
+  .letter-dialog { width: calc(100% - 24px); max-height: calc(100% - 26px); padding: 62px 15px 20px; border-radius: 23px; }
+  .letter-layout { grid-template-columns: minmax(0, 1fr); max-height: calc(100dvh - 110px); }
+  .carousel-window { height: 220px; }
+}
+@media (max-width: 390px) {
+  .topbar { align-items: flex-start; padding-inline: 18px; }
+  .wordmark { gap: 5px; font-size: .98rem; min-height: 44px; }
+  .wordmark-seal { width: 24px; height: 24px; }
+  .tools { display: grid; grid-auto-flow: column; gap: 3px; }
+  .tools .icon-button { width: 35px; }
+  .opening-note { margin-top: 13px; }
+  .heart-scene { margin-top: 21px; }
+  .opening { padding-top: 25px; }
+  .letter-paper { padding: 17px; }
+  .letter-copy p { font-size: .94rem; }
+}

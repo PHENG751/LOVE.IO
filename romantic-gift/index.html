@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fae6e4">
+  <meta name="description" content="A little garden of memories for someone you love.">
+  <title>Love in Bloom</title>
+  <link rel="icon" href="./assets/images/heart-mask.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <script defer src="./vendor/gsap.min.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 100 92"><path d="M50 90C45 85 2 60 2 29 2 4 32-8 50 15 68-8 98 4 98 29c0 31-43 56-48 61Z"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="collapse" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></symbol>
+    <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Zm11-2c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6l-5 4H3Zm13-1a4 4 0 0 1 0 6m2.5-8.5a7 7 0 0 1 0 11"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6l-5 4H3Zm13 0 5 5m0-5-5 5"/></symbol>
+    <symbol id="replay" viewBox="0 0 24 24"><path d="M4 4v6h6M4.7 10a8 8 0 1 1 .4 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="envelope" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="previous" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  </svg>
+  <div class="gift">
+    <header class="topbar">
+      <div class="wordmark"><span class="wordmark-seal"><svg><use href="#heart"/></svg></span><span>Love in Bloom</span></div>
+      <div class="tools">
+        <button class="icon-button" id="replay-button" type="button" aria-label="Replay animation" title="Replay animation" hidden><svg><use href="#replay"/></svg></button>
+        <button class="icon-button" id="music-button" type="button" aria-label="Play music" title="Play music" hidden><svg><use href="#music"/></svg></button>
+        <button class="icon-button" id="mute-button" type="button" aria-label="Mute music" title="Mute music" hidden><svg><use href="#volume"/></svg></button>
+        <button class="icon-button" id="fullscreen-button" type="button" aria-label="Enter full screen" title="Enter full screen" hidden><svg><use href="#expand"/></svg></button>
+      </div>
+    </header>
+    <main class="stage" id="stage" data-scene="opening">
+      <canvas id="tree" aria-hidden="true"></canvas>
+      <div class="ambient" aria-hidden="true"></div>
+      <section class="opening" id="opening" aria-labelledby="gift-title">
+        <p class="eyebrow dedication"><span></span> FOR <b data-recipient>MY LOVE</b> <span></span></p>
+        <h1 id="gift-title">Love in <em>bloom.</em></h1>
+        <p class="opening-note">A little garden of all the love we’ve grown.</p>
+        <div class="heart-scene">
+          <div class="orbit orbit-outer" aria-hidden="true"></div>
+          <div class="orbit orbit-inner" aria-hidden="true"></div>
+          <span class="motif motif-one" aria-hidden="true">✧</span>
+          <span class="motif motif-two" aria-hidden="true">♥</span>
+          <span class="motif motif-three" aria-hidden="true">♥</span>
+          <span class="motif motif-four" aria-hidden="true">✦</span>
+          <button class="heart-button opening-button" id="open-gift" type="button">
+            <span class="heart-art"><svg class="heart-shape"><use href="#heart"/></svg><svg class="icon heart-icon"><use href="#envelope"/></svg></span>
+            <span class="heart-caption">Click me, my love</span>
+          </button>
+        </div>
+      </section>
+      <p class="growing-note" id="growing-note" aria-hidden="true">I love you</p>
+      <section class="together" id="together" aria-labelledby="counter-title" hidden>
+        <div id="together-content">
+          <h2 id="counter-title" tabindex="-1">Our time <em>together…</em></h2>
+          <div class="counter" id="counter" role="group" aria-label="Time together">
+            <div><strong data-time="days">0</strong><span>Days</span></div>
+            <div><strong data-time="hours">00</strong><span>Hours</span></div>
+            <div><strong data-time="minutes">00</strong><span>Minutes</span></div>
+            <div><strong data-time="seconds">00</strong><span>Seconds</span></div>
+          </div>
+          <button class="heart-button letter-button" id="open-letter" type="button">
+            <span class="heart-art"><svg class="heart-shape"><use href="#heart"/></svg><span class="heart-label">Letter</span></span>
+            <span class="letter-float" aria-hidden="true">♥</span>
+          </button>
+        </div>
+      </section>
+      <p class="sr-only" role="status" id="scene-status"></p>
+    </main>
+    <footer class="footer"><span></span><p>With love, <b data-sender>Yours always</b></p><span></span></footer>
+  </div>
+  <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="letter-title">
+    <button class="icon-button dialog-close" id="close-letter" type="button" aria-label="Close letter" autofocus><svg><use href="#close"/></svg></button>
+    <div class="letter-layout">
+      <article class="letter-paper">
+        <p class="eyebrow"><span class="tiny-heart" aria-hidden="true">♥</span> FOR <b data-recipient>MY LOVE</b></p>
+        <h2 id="letter-title">A love <em>letter.</em></h2>
+        <div class="letter-copy">
+          <p class="sr-only" id="accessible-letter"></p>
+          <p id="typed-letter" aria-hidden="true"></p>
+        </div>
+        <p class="signature">With love, <b data-sender>Yours always</b></p>
+      </article>
+      <section class="gallery" id="gallery" aria-label="Photo carousel">
+        <h3>Little moments</h3>
+        <div class="carousel-window"><div class="carousel-scene"><div class="carousel-ring"></div></div></div>
+        <div class="carousel-controls">
+          <button class="icon-button" id="previous-photo" type="button" aria-label="Previous photo"><svg><use href="#previous"/></svg></button>
+          <span class="gallery-count" aria-hidden="true"></span>
+          <button class="icon-button" id="next-photo" type="button" aria-label="Next photo"><svg><use href="#next"/></svg></button>
+        </div>
+        <span class="sr-only gallery-status" aria-live="polite"></span>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>
